@@ -25,6 +25,7 @@ LevelManager="*res://scenes/ui/LevelManager.tscn"
 GameManager="*res://scripts/GameManager.gd"
 GameplayLog="*res://scenes/systems/GameplayLog.tscn"
 CloudAccount="*res://scripts/CloudAccount.gd"
+WebCompat="*res://scripts/WebCompat.gd"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [display]

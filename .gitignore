@@ -12,3 +12,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Exportaciones (se publican en itch.io)
+/builds/
+/itch/trailer_resonance.mp4
