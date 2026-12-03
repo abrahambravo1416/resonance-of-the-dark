@@ -1,0 +1,28 @@
+RESONANCE OF THE DARK - ENTREGABLES
+Práctica 7: Publicación del videojuego en itch.io
+Diseño de Videojuegos · Dr. José Luis David Bonilla Carranza · CUCEI, Universidad de Guadalajara, 2026
+
+Equipo
+- Ismael Gándara Cornejo
+- Abraham Bravo
+- Christopher Alcocer Camarena
+
+1. Página del juego en itch.io
+   https://siddronomomos.itch.io/resonance-of-the-dark
+   (en borrador al subir esta carpeta, 2 de diciembre de 2026)
+
+2. Repositorio del proyecto (tag practica-final)
+   https://github.com/abrahambravo1416/resonance-of-the-dark/tree/practica-final
+
+3. Captura de la página publicada
+   Carpeta 1_Captura_pagina_publicada (se agrega al publicar la página)
+
+4. Devlog
+   Está en la página del juego, sección "Proceso de desarrollo".
+   Copia del texto: 5_Texto_de_la_pagina/descripcion.html
+
+CONTENIDO DE LA CARPETA
+2_Builds              Versión web y versión para Windows
+3_Trailer             Video de 50.8 s y texto para YouTube
+4_Imagenes            Portada 630x500, 11 capturas, 3 GIF e imágenes del proceso
+5_Texto_de_la_pagina  Descripción, proceso de desarrollo y créditos

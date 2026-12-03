@@ -1,0 +1,147 @@
+<h2>El silencio también te escucha</h2>
+<p><strong>Resonance of the Dark</strong> es un juego de terror y sigilo en primera persona. Estás encerrado en un cementerio de medianoche y solo el portón te separa de la salida. Para abrirlo tienes que encender los altares, y encenderlos hace ruido.</p>
+<p>Las criaturas con cabeza de calabaza patrullan, investigan sonidos y persiguen. Correr te salva y te delata. Agacharte te protege y te quita tiempo. Tienes cinco minutos por nivel y cuatro puntos de vida.</p>
+
+<h3>Qué lo hace especial</h3>
+<ul>
+<li><strong>El ruido importa.</strong> Caminar, correr y agacharte emiten distinto nivel de sonido, y cada altar que enciendes llama a quien esté cerca.</li>
+<li><strong>Esconderse tiene límite.</strong> Detrás de una lápida aguantas la respiración cinco segundos. Después sales, estén o no estén.</li>
+<li><strong>Cuatro niveles, cada uno con una regla nueva:</strong> altares, cráneos curativos, calabazas malditas y el ritual absoluto.</li>
+<li><strong>Radar de amenazas</strong> con enemigos, altares, objetos y salida.</li>
+<li><strong>Historias opcionales</strong> de Lucía y La Última Luz, contadas por voces y memorias del cementerio.</li>
+<li><strong>Teclado, gamepad y controles táctiles</strong> con las mismas acciones.</li>
+</ul>
+
+<h3>Cómo se juega</h3>
+<ol>
+<li>Sigue los rombos naranjas del radar hasta los altares y enciéndelos.</li>
+<li>Desde el nivel 3, reúne primero las calabazas. En el nivel 4, lleva además los restos frente al portón.</li>
+<li>Cuando el portón se ponga verde, crúzalo.</li>
+</ol>
+<p>Cada segundo que te sobra es un punto. Cada muerte resta 50 puntos al final.</p>
+
+<h3>Controles</h3>
+<p><strong>Teclado y mouse</strong></p>
+<ul>
+<li><strong>WASD</strong> moverse · <strong>Mouse</strong> mirar · <strong>Shift</strong> correr · <strong>C</strong> o <strong>Ctrl</strong> agacharse · <strong>Espacio</strong> saltar</li>
+<li><strong>Q</strong> encender altar · <strong>E</strong> esconderse o salir · <strong>F</strong> recoger calabazas y objetos</li>
+<li><strong>R</strong> cráneo curativo · <strong>T</strong> llevar o colocar restos · <strong>G</strong> hablar o recordar</li>
+<li><strong>P</strong> o <strong>Esc</strong> pausa · <strong>Enter</strong> saltar la introducción</li>
+</ul>
+<p><strong>Gamepad</strong></p>
+<ul>
+<li>Stick izquierdo mover · stick derecho mirar · A saltar · LB correr · B agacharse · X recoger · Y esconderse · Start pausa</li>
+<li>Cruceta: arriba hablar · izquierda altar · abajo curarse · derecha restos</li>
+</ul>
+<p><strong>Táctil</strong></p>
+<ul>
+<li>Joystick a la izquierda, deslizar a la derecha para mirar y botones de saltar, correr y agacharse. Un botón contextual muestra la acción disponible. Opacidad, tamaño, zona muerta y velocidad de giro se ajustan en <em>Controles</em>.</li>
+</ul>
+
+<h3>Notas de la versión web</h3>
+<ul>
+<li><strong>Haz clic en el juego para mover la cámara.</strong> El navegador solo entrega el mouse después de un clic. Si pulsas Esc, vuelve a hacer clic.</li>
+<li><strong>Agáchate con C, no con Ctrl.</strong> Ctrl + W cierra la pestaña en la mayoría de los navegadores.</li>
+<li>En equipos con pantalla táctil, el juego muestra los controles táctiles y la cámara se mueve arrastrando.</li>
+<li>El archivo local de partidas (SQLite y panel en Python) solo funciona ejecutando el proyecto en PC, no en el navegador.</li>
+<li>Los ajustes se guardan en el navegador. Si borras sus datos o bloqueas el almacenamiento de terceros, se pierden.</li>
+<li>La mejor puntuación se conserva durante la sesión de juego; al recargar la página vuelve a cero.</li>
+<li>Se probó en navegadores basados en Chromium. Si algo falla, usa la descarga para Windows.</li>
+</ul>
+<p><em>Privacidad:</em> el juego envía al servidor del equipo eventos de la partida (posición, acciones, nivel, resultado) con un identificador aleatorio de la instalación. Sirven para analizar recorridos. Si inicias sesión, también se envía tu ID de jugador. Puedes jugar como invitado.</p>
+
+<hr>
+<h2>Proceso de desarrollo</h2>
+
+<h3>Concepto inicial</h3>
+<p>El primer material que entró al repositorio fue un paquete de modelos low-poly de Halloween, y sobre él tomó forma un cementerio. La idea central fue un terror de sigilo en el que el sonido del jugador fuera el verdadero enemigo: de ahí el título y la frase «el silencio también te escucha».</p>
+<p><strong>Público objetivo:</strong> personas a las que les gustan el sigilo y el terror ligero, en partidas cortas y sin violencia gráfica, en PC o en el teléfono.</p>
+
+<h3>Diseño</h3>
+<p><strong>Core loop:</strong> explorar con el radar → acercarse a un altar → encenderlo y llamar la atención → huir o esconderse → repetir hasta abrir el portón → escapar con el mayor tiempo posible.</p>
+<ul>
+<li><strong>Ruido e IA.</strong> Los enemigos pasan por tres estados: patrulla, investigación y persecución. Detectan por vista y por oído.</li>
+<li><strong>Riesgo y recompensa.</strong> Encender un altar emite el ruido máximo, así que cada avance provoca una amenaza.</li>
+<li><strong>Curación.</strong> En el nivel 1 la vida se regenera sola. Desde el nivel 2 hay que buscar cráneos.</li>
+<li><strong>Dificultad por reglas nuevas.</strong> De 2 enemigos y 2 altares en el nivel 1 a 4 enemigos, 4 altares, 4 calabazas y 2 restos en el nivel 4.</li>
+<li><strong>Mapa fijo.</strong> Los niveles nacieron de un generador con semillas y luego se guardaron como escenas editables, para ajustarlos a mano y comparar recorridos entre partidas.</li>
+</ul>
+
+<h3>Herramientas</h3>
+<ul>
+<li><strong>Godot 4.7</strong> y GDScript, con renderizador Compatibility y Jolt Physics.</li>
+<li><strong>SQLite y Python</strong> para el archivo local de partidas. <strong>Supabase</strong> para cuentas, guardados y sincronización.</li>
+<li><strong>HTML, CSS y JavaScript</strong> para el panel web que reproduce recorridos. <strong>Git y GitHub</strong> para el trabajo en equipo.</li>
+<li><strong>Inteligencia artificial:</strong> se usó como apoyo en parte del código, de los textos y diálogos y del sonido del juego. El complemento Godot AI está integrado al proyecto. Para esta entrega se usó Claude Code en la exportación web, el script de compatibilidad con el navegador, la captura y edición del tráiler, la portada y el borrador de esta página.</li>
+<li><strong>FFmpeg y Pillow</strong> para editar el video y las imágenes.</li>
+</ul>
+
+<h3>Etapas</h3>
+<p><strong>1. Prototipo (29 sep – 12 oct).</strong> Jugador, colisiones, terreno e IA enemiga. Después llegaron menú, radar, audio, cráneos, calabazas, cuatro niveles y puntuación.</p>
+<p><img src="https://img.itch.zone/aW1nLzMzMjA3ODkyLnBuZw==/original/y3KUV3.png"></p>
+<p><strong>2. Persistencia y puntuación (16 – 25 oct).</strong> Cada partida escribe un diario que se importa a SQLite. El panel reproduce el recorrido del jugador y de los enemigos, compara intentos y genera mapas de calor. Luego se sumaron cuentas y guardados en la nube. No hay una tabla pública de líderes: la comparación de partidas vive en el panel del equipo y el juego muestra la mejor puntuación de la sesión.</p>
+<p><img src="https://img.itch.zone/aW1nLzMzMjA3OTA1LnBuZw==/original/B3gXoL.png"></p>
+<p><img src="https://img.itch.zone/aW1nLzMzMjA3OTE2LnBuZw==/original/EZEnKp.png"></p>
+<p><strong>3. Game feel (23 oct).</strong> Input buffering y coyote time de 0.15 s, balanceo de cámara al caminar y vibración de pantalla con cuatro intensidades, de 0.01 al caminar a 0.40 al recibir daño.</p>
+<p><img src="https://img.itch.zone/aW1nLzMzMjA3OTI1LmdpZg==/original/gsXaZi.gif"></p>
+<p><strong>4. Controles táctiles (30 oct).</strong> Joystick virtual, multitouch, área segura, botón contextual y ajustes guardados. Teclado, gamepad y pantalla pasan por el mismo Input Map.</p>
+<p><img src="https://img.itch.zone/aW1nLzMzMjA3OTI3LnBuZw==/original/FE01Xc.png"></p>
+<p><strong>5. Pulido y publicación (dic).</strong> Exportación web y Windows, correcciones para el navegador, tráiler y esta página.</p>
+<p><img src="https://img.itch.zone/aW1nLzMzMjA3OTMyLnBuZw==/original/aNE2Zn.png"></p>
+
+<h3>Retos técnicos y soluciones</h3>
+<ul>
+<li><strong>Varias entradas a la vez.</strong> Soltar el joystick virtual cancelaba una tecla que seguía pulsada. Un mezclador de entrada suma las fuentes y conserva la más fuerte.</li>
+<li><strong>Toques falsos en PC.</strong> Godot informa la emulación con mouse como pantalla táctil. El juego distingue el dispositivo real para no mostrar el HUD móvil.</li>
+<li><strong>No perder partidas.</strong> El diario se vacía a disco tras cada evento y se sincroniza por lotes. Si la red falla, se reintenta sin duplicar eventos.</li>
+<li><strong>Vibración en Android.</strong> Las primeras compilaciones no tenían el permiso VIBRATE. Se añadió al preset y se migraron los ajustes guardados.</li>
+<li><strong>La cámara no respondía en el navegador.</strong> El juego pedía capturar el mouse al terminar la cuenta regresiva, sin un clic del jugador, y el navegador lo rechazaba. Ahora un clic lo recaptura y un aviso lo explica.</li>
+<li><strong>Radar ilegible en la web.</strong> Sin fuentes del sistema, los símbolos ▲ ◆ ■ ● aparecían como cuadros. Se creó una fuente propia mínima con esas formas.</li>
+</ul>
+
+<h3>Playtesting</h3>
+<p>Las pruebas fueron <strong>internas: solo jugó el equipo</strong>, en PC y en un teléfono Samsung. No hubo participantes externos, así que los resultados no representan a jugadores nuevos. Estos son los ajustes que quedaron registrados en el repositorio durante esa etapa:</p>
+<ul>
+<li>Saltar introducciones con Enter o con un botón, para no repetir la espera en cada intento.</li>
+<li>Escondite más claro: transición de cámara, cobertura y salida suave.</li>
+<li>Velocidad de giro táctil ajustable, con 130 % por defecto en lugar de 100 %.</li>
+<li>Botones táctiles con íconos y 40 % de opacidad para tapar menos la vista.</li>
+<li>Acceso a <em>Controles</em> desde la pausa.</li>
+</ul>
+<p>Además, el proyecto incluye pruebas automatizadas de escenas, escondite, telemetría y controles táctiles.</p>
+
+<h3>Qué aprendimos y qué mejoraríamos</h3>
+<ul>
+<li>Conviene probar la exportación de cada plataforma desde el principio. Los problemas de la web solo aparecieron al ejecutarla.</li>
+<li>Separar las acciones del dispositivo hizo posible añadir gamepad y táctil sin reescribir al personaje.</li>
+<li>Registrar las partidas permite discutir un nivel con recorridos y no solo con impresiones.</li>
+<li><strong>Siguiente versión:</strong> playtesting con personas externas, tabla pública de líderes, mejor puntuación persistente, más variedad de enemigos y una APK publicada.</li>
+</ul>
+
+<hr>
+<h2>Créditos</h2>
+<h3>Equipo</h3>
+<ul>
+<li><strong>Ismael Gándara Cornejo</strong>: programación del jugador e IA enemiga, niveles y mecánicas, radar, puntuación, cuentas y guardados, panel web, exportación a Android y Windows.</li>
+<li><strong>Abraham Bravo</strong>: estructura inicial, menú principal, música y efectos de sonido, cráneos y calabazas, sistema de puntos, game feel.</li>
+<li><strong>Christopher Alcocer Camarena</strong>: escenas editables, registro de partidas en SQLite y reproducción, narrativa opcional, animaciones de escondite, controles táctiles y pruebas automatizadas.</li>
+</ul>
+
+<h3>Audio propio</h3>
+<ul>
+<li><strong>Música de persecución y efectos de sonido</strong> (pasos, clic de menú, curación, portón, escondite, golpe, derrota, calabaza y altar): audio del equipo, a cargo de Abraham Bravo, con apoyo de IA generativa.</li>
+</ul>
+
+<h3>Recursos de terceros</h3>
+<ul>
+<li><strong>Modelos 3D:</strong> <a href="https://kaylousberg.itch.io/halloween-bits">KayKit: Halloween Bits</a> y <a href="https://kaylousberg.itch.io/kaykit-skeletons">KayKit: Skeletons</a>, de Kay Lousberg. Licencia CC0.</li>
+<li><strong>Música:</strong> «Tragonimal», «Ascension Theme» y «Uncertainty» by Jeremy Leaird-Koch is licensed under a CC BY-NC license. Source: <a href="https://jjbbllkk.itch.io/">https://jjbbllkk.itch.io/</a> Artist: <a href="https://rmr.media/">https://rmr.media/</a> (del paquete <em>Cosmic Horror Drones and Melodies</em>).</li>
+<li><strong>Fuentes:</strong> Open Sans (fuente predeterminada de Godot, licencia SIL OFL 1.1) y <em>Resonance Symbols</em>, creada para este proyecto.</li>
+<li><strong>Motor:</strong> <a href="https://godotengine.org/license">Godot Engine</a>, licencia MIT.</li>
+<li><strong>Complemento de desarrollo:</strong> Godot AI. No se incluye en las versiones publicadas.</li>
+</ul>
+
+<h3>Código fuente</h3>
+<p><a href="https://github.com/abrahambravo1416/resonance-of-the-dark/tree/practica-final">github.com/abrahambravo1416/resonance-of-the-dark (practica-final)</a></p>
+
+<blockquote>Proyecto desarrollado en la clase de Diseño de Videojuegos, impartida por el Dr. José Luis David Bonilla Carranza, Centro Universitario de Ciencias Exactas e Ingenierías (CUCEI), Universidad de Guadalajara, 2026.</blockquote>

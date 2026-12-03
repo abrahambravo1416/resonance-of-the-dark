@@ -1,0 +1,3 @@
+Guarda aquí la captura de la página cuando ya esté en Public.
+Tómala en una ventana de incógnito, para que se vea sin la barra de edición ni la etiqueta DRAFT.
+Después borra este archivo.
