@@ -9,7 +9,7 @@ Equipo
 
 1. Página del juego en itch.io
    https://siddronomomos.itch.io/resonance-of-the-dark
-   (en borrador al subir esta carpeta, 2 de diciembre de 2026)
+   (pública)
 
 2. Repositorio del proyecto (tag practica-final)
    https://github.com/abrahambravo1416/resonance-of-the-dark/tree/practica-final
